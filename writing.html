@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12304f">
+<title>우리 반 뉴스룸 | 학생 기자단</title>
+<style>
+:root{--ink:#1b2a3b;--sub:#66768a;--line:#e3e9f0;--bg:#f5f7fa;--navy:#12304f;--blue:#2563eb;--mint:#0c8b79;--gold:#e0a030;--ring:rgba(37,99,235,.22);--shadow:0 1px 2px rgba(18,48,79,.05),0 8px 24px rgba(18,48,79,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Pretendard,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+[hidden]{display:none!important}
+/* 상단 */
+.top{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
+.bar{max-width:1200px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.4px}
+.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--gold);color:#12304f;font:900 20px Georgia,serif;font-style:normal}
+.logo small{font-weight:500;font-size:13px;color:#b9cbe0}
+.hr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.st{font-size:12.5px;color:#c4d4e6}
+.chip{border:0;border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:700}
+.chip:hover{background:rgba(255,255,255,.24)}
+.shell{max-width:1200px;margin:0 auto;padding:18px 22px 50px}
+/* 단계 안내 */
+.steps{position:sticky;top:0;z-index:15;display:flex;gap:6px;margin:0 -22px 18px;padding:10px 22px;background:rgba(245,247,250,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-x:auto;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.step{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:8px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#4d6178;font-weight:800;font-size:14.5px;white-space:nowrap;transition:background .15s,border-color .15s}
+.step b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e7edf5;color:#4d6178;font-size:13px}
+.step:not(:disabled):not([aria-selected=true]):hover{border-color:var(--blue);background:#f1f6ff}
+.step[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.step[aria-selected=true] b{background:var(--gold);color:#12304f}
+.step:disabled{background:#eef1f5;color:#9aa8b6;cursor:not-allowed}
+.step:disabled::after{content:"🔒";font-size:12px}
+/* 공통 */
+.section{display:none}.section.active{display:block}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+.panel+.panel{margin-top:14px}
+.head{margin-bottom:18px}
+.head h2{margin:0;font-size:22px;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+.head h2::before{content:"";width:5px;height:22px;border-radius:3px;background:var(--gold)}
+.head p{margin:4px 0 0;color:var(--sub);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c6{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:14px;font-weight:800;color:#233a53}
+.field input,.field textarea,.field select,.ad-form input,.ad-form textarea,.ad-form select{width:100%;padding:12px 14px;border:1px solid #cfd9e5;border-radius:10px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.field input:disabled,.field select:disabled{background:#f1f4f8;color:#6a7b8e}
+.field input:focus,.field textarea:focus,.field select:focus,.ad-form input:focus,.ad-form textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px var(--ring);outline:none}
+textarea{min-height:92px;resize:vertical;line-height:1.7}
+.hint{font-size:12.5px;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border:1px solid #c9d6e4;border-radius:10px;background:#fff;color:#1f4167;font-size:14.5px;font-weight:800;text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover:not(:disabled){border-color:var(--blue);background:#f1f6ff}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(37,99,235,.28)}.btn.primary:hover:not(:disabled){background:#1d4fd0}
+.btn.red{color:#b0373a}.btn.red:hover:not(:disabled){background:#fdeeee;border-color:#e3b5b5}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.actions{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.note{padding:12px 16px;background:#eef5fb;border-left:4px solid #7fb0d8;border-radius:10px;font-size:14px;color:#355069}
+.mt{margin-top:14px}
+/* 1단계 */
+.promise{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.promise span{padding:6px 14px;border-radius:999px;background:#eef6f4;color:#0b6f61;font-size:13px;font-weight:700}
+/* 2단계 */
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.sample{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fffefb}
+.sample .mk{font:900 18px Georgia,serif;color:#173d62;border-bottom:3px double #23486f;padding-bottom:8px;margin-bottom:14px;text-align:center}
+.sample h3{font-size:23px;line-height:1.4;margin:10px 0}.sample h4{font-weight:500;color:#5d7084;margin:0 0 10px}.sample p{font-size:15px;line-height:1.85;margin:0 0 10px}
+.hl{border-radius:5px;padding:1px 4px;background:#e1ecff}.hl.g{background:#dff3e8}.hl.o{background:#ffefd3}
+.legend{margin:0;padding-left:20px;color:#3d566f;font-size:14.5px}.legend li{margin:9px 0}
+.legend li:nth-child(1)::marker{color:#2563eb;font-weight:900}.legend li:nth-child(2)::marker{color:#1e9e6a;font-weight:900}.legend li:nth-child(3)::marker{color:#e08a1a;font-weight:900}
+.quiz details{border-bottom:1px solid var(--line);padding:11px 0}.quiz details:last-child{border:0}.quiz summary{cursor:pointer;font-weight:800}.quiz summary:hover{color:var(--blue)}.quiz p{margin:6px 0 0;font-size:14px;color:#526a7c}
+/* 3단계 */
+.editor{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.side{position:sticky;top:76px;min-width:0}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.tools h3{margin:0 auto 0 0;font-size:16px}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check label{display:flex;gap:9px;align-items:center;padding:10px 12px;background:#f6f9fc;border:1px solid #e1e9ef;border-radius:10px;font-size:13.5px;cursor:pointer}
+.check label:has(input:checked){background:#e9f7f1;border-color:#9fd3bd}
+.check input{accent-color:var(--mint);width:18px;height:18px;flex:none}
+.count{float:right;font-weight:500;font-size:12.5px;color:var(--sub)}
+#story{min-height:280px;line-height:1.85}
+/* 신문 */
+.article{background:#fffefb;border:1px solid #d9e1ea;border-radius:10px;box-shadow:var(--shadow);padding:clamp(20px,3vw,42px);overflow-wrap:anywhere}
+.article .masthead{text-align:center;font:900 clamp(26px,2.8vw,38px) Georgia,'Malgun Gothic',serif;letter-spacing:.04em;color:#17385c;border-bottom:3px double #23486f;padding-bottom:13px}
+.article .masthead::after{content:"SINJEONG MIDDLE SCHOOL · STUDENT NEWSPAPER";display:block;margin-top:7px;font:600 10px/1.2 system-ui,sans-serif;letter-spacing:.28em;color:#7a8ea4}
+.article .rubric{display:inline-block;margin:24px 0 10px;padding:3px 11px;border-radius:3px;background:var(--navy);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em}
+.article h1{margin:6px 0 10px;font:900 clamp(25px,2.6vw,36px)/1.38 'Noto Serif KR','Nanum Myeongjo','Batang','Apple Myungjo',Georgia,serif;letter-spacing:-.8px;color:#12263c}
+.article .deck{padding-left:12px;border-left:4px solid var(--gold);font-size:17px;color:#4e6379;margin-bottom:16px}
+.article .byline{font-size:12.5px;color:#73818e;border-top:1px solid #e6ecf0;border-bottom:1px solid #e6ecf0;padding:9px 0;margin-bottom:20px}
+.article figure{margin:0}
+.article .feature-photo{width:72%;margin:8px auto 22px;break-inside:avoid}
+.article .feature-photo img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;border-radius:5px;background:#e9eff3}
+.article figcaption{text-align:center;font-size:12.5px;color:#7b8690;margin-top:6px}
+.article .copy{column-count:2;column-gap:30px;column-rule:1px solid #e5ebef}
+.article .copy p{margin:0 0 16px;font-size:16px;line-height:1.9;color:#2e3945;break-inside:auto;orphans:2;widows:2}
+.article .copy>p:first-of-type{font-weight:700;color:#1d3041}
+.article .source{margin-top:24px;padding-top:12px;border-top:1px solid #e1e7ed;font-size:12.5px;color:#687b8b;white-space:pre-wrap}
+.article .empty{text-align:center;padding:26px;background:#f5f8fa;color:#9aabb8;font-size:14px;border-radius:8px;column-span:all}
+/* 4·5단계 */
+.bar2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;padding:12px 14px;background:#f4f8fb;border:1px solid var(--line);border-radius:12px}
+.bar2 select{padding:9px 12px;border:1px solid #cfd9e5;border-radius:9px;background:#fff}
+.news{display:grid;grid-template-columns:minmax(0,2.7fr) minmax(220px,1fr);gap:20px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{padding:0;text-align:left;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(18,48,79,.14)}
+.card img{display:block;width:100%;height:140px;object-fit:cover;background:#e8edf2}
+.card .b{padding:13px 14px}.card small{color:var(--mint);font-weight:700}.card h3{margin:4px 0;font-size:17px;line-height:1.4}.card p{margin:0;font-size:12.5px;color:var(--sub)}
+.cat{display:flex;align-items:center;gap:10px;margin:22px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line);font-size:19px}
+.cat::before{content:"";width:5px;height:19px;border-radius:3px;background:var(--gold)}
+.ad{margin-bottom:12px;padding:14px;border:1px dashed #91a6b8;border-radius:14px;background:#f8fafc;overflow-wrap:anywhere}
+.ad>small:first-child{display:block;margin-bottom:6px;font-size:10px;letter-spacing:.14em;color:#8497a8}
+.ad h3{margin:0 0 4px;font-size:16px}.ad p{margin:0 0 6px;font-size:14px}.ad img{width:100%;max-height:160px;object-fit:contain}
+.ad-form{display:grid;gap:14px;max-width:620px}
+/* 팝업·알림 */
+.ov{position:fixed;inset:0;z-index:40;display:none;align-items:flex-start;justify-content:center;padding:28px 14px;overflow:auto;background:rgba(10,24,40,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.ov.open{display:flex}
+.sheet{position:relative;width:min(440px,100%);margin-top:6vh;padding:26px;border-radius:20px;background:#fff;box-shadow:0 24px 60px rgba(8,20,34,.35);animation:pop .18s ease-out}
+.sheet.wide{width:min(860px,100%);margin-top:0}
+.sheet h2{margin:0 0 6px;font-size:21px}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.big{margin:14px 0;padding:16px;border-radius:14px;background:#eef3ff;color:var(--navy);text-align:center;font:900 44px ui-monospace,Consolas,monospace;letter-spacing:.32em}
+.err{min-height:22px;margin:8px 0 0;font-size:13.5px;font-weight:700;color:#b0373a}
+.pwin{font:800 22px ui-monospace,Consolas,monospace!important;letter-spacing:.4em}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:99;display:none;max-width:92vw;padding:12px 20px;border-left:4px solid #82e5da;border-radius:12px;background:#123b60;color:#fff;box-shadow:var(--shadow)}
+.toast.show{display:block}
+.react{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.rx{display:flex;align-items:center;gap:6px;min-height:42px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px}
+.rx b{font-weight:700}.rx i{font-style:normal;min-width:20px;padding:0 6px;border-radius:999px;background:#eef2f7;text-align:center;font-size:12px;color:#4d6178}
+.rx:hover{border-color:var(--blue);background:#f1f6ff}.rx.on{border-color:var(--blue);background:#e8f0ff}
+.foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:12.5px;color:#7a8998}
+input[type=file]{display:none}
+.ad-form input[type=file]{display:block;padding:9px}
+@media(max-width:900px){.two,.editor,.news{grid-template-columns:1fr}.side{position:static}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.c2,.c3{grid-column:1/-1}.steps{margin:0 -22px 14px}}
+@media(max-width:560px){.shell{padding:14px 12px 40px}.steps{margin:0 -12px 12px;padding:8px 12px}.step{padding:8px 12px;font-size:13px}.step span{display:none}.step[aria-selected=true] span{display:inline}.panel{padding:18px}.cards{grid-template-columns:1fr}.check,.grid{grid-template-columns:1fr}.c2,.c3,.c6{grid-column:auto}.article .copy{column-count:1;column-rule:none}.article .feature-photo{width:92%}.logo small{display:none}.bar{padding:11px 14px}}
+@media print{body{background:#fff}.top,.steps,.editor>div:first-child,.tools,.foot,.no-print,.hint-print{display:none!important}.shell{max-width:none;padding:0}.section{display:none!important}#writeSection{display:block!important}.editor{display:block}.side{position:static}.article{border:0;box-shadow:none;max-width:850px;margin:auto;padding:12px}.article .rubric{background:#fff;color:#23486f;border:1px solid #23486f}.article .copy{column-count:2!important}@page{size:A4;margin:15mm}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+<div class="logo"><i>N</i>신정중학교 NEWSROOM <small>직접 취재하고, 진짜 기사처럼 발행하자</small></div>
+<div class="hr"><span class="st" id="saveStatus">아직 저장하지 않았어요</span><button class="chip" id="pwChip" type="button" hidden>🔑 우리 모둠 비밀번호</button><button class="chip" id="resumeBtn" type="button">↻ 이어 쓰기</button></div>
+</div></header>
+<main class="shell">
+<nav class="steps" id="steps" aria-label="단계">
+<button class="step" data-target="planSection" aria-selected="true"><b>1</b><span>쓰기 계획</span></button>
+<button class="step" data-target="learnSection" aria-selected="false"><b>2</b><span>기사문 알아보기</span></button>
+<button class="step" data-target="writeSection" aria-selected="false"><b>3</b><span>기사 쓰기</span></button>
+<button class="step" data-target="newsSection" aria-selected="false"><b>4</b><span>우리 학교 신문</span></button>
+</nav>
+
+<section id="planSection" class="section active"><div class="panel">
+<div class="head"><h2>우리 모둠의 취재 계획</h2><p>무엇을, 누구에게 알릴지 먼저 생각해요. 반·모둠명·비밀번호는 한 번 저장하면 바꿀 수 없어요.</p></div>
+<div class="grid">
+<div class="field c2"><label for="classroom">반</label><select id="classroom" data-store><option value="">선택하세요</option></select></div>
+<div class="field c2"><label for="groupName">모둠명(신문사명)</label><input id="groupName" data-store placeholder="예: 탐사보도팀" maxlength="60"></div>
+<div class="field c2"><label for="members">기자 이름</label><input id="members" data-store placeholder="예: 김하늘, 이도윤" maxlength="140"></div>
+<div class="field c2"><label for="teamPw">모둠 비밀번호 (숫자 4자리)</label><input id="teamPw" class="pwin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"><span class="hint">이어 쓸 때 필요해요. 공책에 꼭 적어 두세요.</span></div>
+<div class="field c6"><label for="topic">어떤 일을 기사로 쓸까요?</label><input id="topic" data-store placeholder="예: 우리 학교 급식 잔반이 많이 나오는 이유" maxlength="200"></div>
+<div class="field c3"><label for="why">왜 이 이야기를 전하고 싶나요?</label><textarea id="why" data-store placeholder="독자가 알아야 할 이유"></textarea></div>
+<div class="field c3"><label for="reader">누가 읽었으면 좋겠나요?</label><textarea id="reader" data-store placeholder="예: 우리 학교 학생, 선생님, 학부모"></textarea></div>
+<div class="field c3"><label for="facts">지금 알고 있는 사실은?</label><textarea id="facts" data-store placeholder="사실과 추측을 구분해 적어요"></textarea></div>
+<div class="field c3"><label for="questions">더 확인해야 할 것은?</label><textarea id="questions" data-store placeholder="예: 지난주 잔반량, 영양사 선생님 인터뷰"></textarea></div>
+<div class="field c6"><label for="methods">어떻게 조사할 건가요?</label><textarea id="methods" data-store placeholder="인터뷰할 사람, 조사할 장소, 참고할 자료"></textarea></div>
+</div>
+<div class="promise"><span>🔍 사실과 의견을 구별해요</span><span>🎤 인터뷰 내용은 정확하게</span><span>🤝 사진·자료의 출처를 밝혀요</span></div>
+<div class="row actions"><button class="btn" id="savePlan" type="button">임시저장</button><button class="btn primary" id="completePlan" type="button">계획 완료 → 다음 단계</button></div><p id="saveNotice" role="status" aria-live="polite" style="margin:12px 0 0;padding:11px 14px;border:1px solid #d2e2f2;background:#f3f8ff;border-radius:10px;color:#244d71;font-size:14px">저장 버튼을 누르면 결과를 이곳에 알려드려요.</p><p id="planError" role="alert" style="display:none;margin:12px 0 0;padding:12px 14px;background:#fff1f0;border:1px solid #e6a7a4;border-radius:10px;color:#a42c2c;font-weight:750;white-space:pre-wrap"></p>
+</div></section>
+
+<section id="learnSection" class="section"><div class="two">
+<div class="panel"><div class="head"><h2>기사 속 비밀 찾기</h2><p>수업용 <b>가상 기사</b>예요. 색깔로 표시된 부분을 살펴보세요.</p></div>
+<div class="sample"><div class="mk">SCHOOL TIMES</div><small style="color:#2563eb;font-weight:700">생활·사회</small>
+<h3><span class="hl">점심시간 도서관 이용 늘어… 학생들 “편하게 읽을 공간 필요”</span></h3>
+<h4><span class="hl g">신간 도서 전시 이후 관심 증가… 이용 학생들의 의견 들어보니</span></h4>
+<p style="font-size:12.5px;color:#6b7d90">학생기자단 | 2026. 10. 21.</p>
+<p><span class="hl o">우리 학교 도서관에서 점심시간에 책을 읽는 학생들이 늘고 있다는 목소리가 나왔다. 학생들은 편하게 머물 공간이 더 필요하다고 이야기했다.</span></p>
+<p>학생 A는 “친구와 같이 책을 읽을 수 있어서 좋다”라고 말했다. 도서관 담당 교사는 “다양한 학생들이 이용할 수 있도록 의견을 듣고 있다”라고 전했다.</p>
+<p>앞으로 학생들의 제안을 어떻게 반영할지 관심이 모인다.</p></div></div>
+<div class="panel"><div class="head"><h2>기사문을 이루는 요소</h2></div>
+<ol class="legend"><li><b>제목(파랑)</b> — 핵심 사건을 한눈에</li><li><b>부제목(초록)</b> — 제목에 못 담은 내용 덧붙이기</li><li><b>첫 문단(주황)</b> — 가장 중요한 사실 먼저</li><li><b>본문</b> — 구체적 사실, 조사 내용, 인용</li><li><b>사진·설명</b> — 현장을 보여 주고 출처 밝히기</li><li><b>기자·출처</b> — 작성자와 근거 표시</li></ol>
+<div class="quiz mt"><b>확인 미션</b>
+<details><summary>Q1. 첫 문단에는 무엇을 써야 할까요?</summary><p>가장 중요한 사실을 간단히 요약해요. 누가·언제·어디서·무엇을·어떻게·왜를 참고하세요.</p></details>
+<details><summary>Q2. 기사에 내 생각을 써도 되나요?</summary><p>확인된 사실과 관계자의 말이 중심이에요. 의견은 누구의 말인지 밝혀야 해요.</p></details>
+<details><summary>Q3. 인터넷 사진을 그냥 써도 되나요?</summary><p>아니요. 직접 찍었거나 사용이 허락된 사진만 쓰고, 출처를 표시해요. 친구 얼굴은 동의를 받아요.</p></details>
+<details><summary>Q4. 긴 글은 어떻게 읽기 쉽게 하나요?</summary><p>문단마다 중심 내용을 하나씩 담고, 필요하면 사진과 설명을 곁들여요.</p></details></div>
+<div class="row actions"><button class="btn primary" type="button" data-next="writeSection">기사 쓰러 가기 →</button></div></div>
+</div></section>
+
+<section id="writeSection" class="section"><div class="editor">
+<div>
+<div class="panel"><div class="head"><h2>기자 원고</h2><p>쓰는 대로 오른쪽에 신문처럼 나타나요.</p></div>
+<div class="grid">
+<div class="field c6"><label for="category">기사 분야</label><select id="category" data-store><option>생활·사회</option><option>문화·예술</option><option>과학·기술</option><option>연예·스포츠</option><option>환경</option><option>기타</option></select></div>
+<div class="field c6"><label for="headline">제목</label><input id="headline" data-store placeholder="가장 중요한 사실을 짧고 분명하게" maxlength="150"></div>
+<div class="field c6"><label for="subtitle">부제목 <span class="hint">(선택)</span></label><input id="subtitle" data-store placeholder="덧붙일 한 줄 설명" maxlength="200"></div>
+<div class="field c6"><label for="story">기사 내용 <span class="count" id="charCount">0자</span></label><textarea id="story" data-store maxlength="12000" placeholder="본문을 작성하세요. 엔터를 누르면 새 문단이 돼요."></textarea></div>
+<div class="field c6"><label>기사 사진</label><div class="row"><button class="btn sm" id="pickImage" type="button">＋ 사진 넣기</button><button class="btn sm red" id="removeImage" type="button">사진 삭제</button><input id="fileImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></div><span class="hint">직접 찍은 사진이나 사용 허락을 받은 사진만 써요.</span></div>
+<div class="field c6"><label for="caption">사진 설명·출처</label><input id="caption" data-store placeholder="예: 급식실 모습 / 사진: 우리 모둠"></div>
+<div class="field c6"><label for="source">취재 근거·자료 출처</label><textarea id="source" data-store placeholder="예: 10월 18일 학생 15명 인터뷰, 학교 홈페이지 자료"></textarea></div>
+</div></div>
+<div class="panel"><div class="head" style="margin-bottom:12px"><h2 style="font-size:18px">제출 전 점검</h2></div>
+<div class="check"><label><input type="checkbox" data-check>직접 확인한 사실인가요?</label><label><input type="checkbox" data-check>제목과 내용이 맞나요?</label><label><input type="checkbox" data-check>남의 말과 내 생각을 구분했나요?</label><label><input type="checkbox" data-check>출처를 밝혔나요?</label></div>
+<p class="hint mt">맞춤법은 <a href="https://search.naver.com/search.naver?query=%EB%84%A4%EC%9D%B4%EB%B2%84%20%EB%A7%9E%EC%B6%A4%EB%B2%95%20%EA%B2%80%EC%82%AC%EA%B8%B0" target="_blank" rel="noopener noreferrer">네이버 맞춤법 검사기 ↗</a>에서 확인하고, 이곳에서 직접 고쳐요. <button class="btn sm" id="copyForNaver" type="button">원고 복사</button></p>
+<div class="row actions"><button class="btn" id="saveDraft" type="button">임시저장</button><button class="btn primary" id="publishArticle" type="button">기사 제출</button><button class="btn red" id="reset" type="button" style="margin-left:auto">새 기사 쓰기</button></div>
+<p class="hint">제출하면 선생님이 확인한 뒤 우리 학교 신문에 실려요.</p></div>
+</div>
+<div class="side"><div class="tools"><h3>발행 미리보기</h3><button class="btn sm" id="print" type="button">인쇄 / PDF</button><button class="btn sm" id="download" type="button">HTML 저장</button></div>
+<article class="article" id="article"><div class="masthead">신정중학교 NEWS</div><div class="rubric" id="viewCategory">생활·사회</div><h1 id="viewHeadline">여기에 기사 제목이 나타납니다</h1><div class="deck" id="viewSubtitle">제목을 입력하고 기사를 써 보세요.</div><div class="byline" id="viewByline">학생 기자단 · 기사 작성 중</div><figure class="feature-photo" id="viewFigure" hidden><img id="viewImage" alt="기사 사진"><figcaption id="viewCaption"></figcaption></figure><div class="copy" id="viewCopy"></div><div class="source" id="viewSource" hidden></div></article></div>
+</div></section>
+
+<section id="newsSection" class="section"><div class="panel"><div class="head"><h2>신정중학교 인터넷 신문</h2><p>학생 기자들이 전하는 우리 학교 소식</p></div>
+<div class="bar2"><label for="filterClass"><b>학급별 보기</b></label><select id="filterClass"><option value="">전체 학급</option></select><button id="refreshNews" class="btn sm" type="button">새로고침</button></div>
+<div id="newsContent"></div></div></section>
+
+
+<div class="foot">신정중학교 NEWSROOM · 임시저장한 뒤에는 반·모둠명·모둠 비밀번호(4자리)로 다른 태블릿에서도 「이어 쓰기」를 할 수 있어요.</div>
+</main>
+
+<div class="ov" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle"><div class="sheet"><h2 id="pwTitle">우리 모둠 비밀번호</h2><p class="hint" style="font-size:14px">이 4자리 숫자가 있어야 작업을 이어서 쓸 수 있어요. <b>공책에 꼭 적어 두세요.</b> 잊어버리면 선생님께 물어보세요.</p><div class="big" id="pwBig">0000</div><div class="row" style="justify-content:flex-end"><button class="btn primary" id="pwOk" type="button">적었어요</button></div></div></div>
+
+<div class="ov" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="rTitle"><div class="sheet"><h2 id="rTitle">이어 쓰기</h2><p class="hint" style="font-size:14px">반, 모둠명, 비밀번호 4자리를 입력하면 저장한 원고를 불러와요.</p>
+<div class="field mt"><label for="rClass">반</label><select id="rClass"><option value="">선택하세요</option></select></div>
+<div class="field mt"><label for="rGroup">모둠명</label><input id="rGroup" autocomplete="off" maxlength="60"></div>
+<div class="field mt"><label for="rPw">비밀번호 4자리</label><input id="rPw" class="pwin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
+<p class="err" id="rErr" role="alert"></p><div class="row" style="justify-content:flex-end"><button class="btn" id="rCancel" type="button">취소</button><button class="btn primary" id="rGo" type="button">불러오기</button></div></div></div>
+
+<div class="ov" id="readerOverlay" role="dialog" aria-modal="true" aria-label="기사 전문"><div class="sheet wide"><div class="row" style="justify-content:flex-end;margin-bottom:10px"><button class="btn sm" id="closeReader" type="button">닫기 ✕</button></div><div id="readerBody"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{'use strict';
+const API_URL='https://script.google.com/macros/s/AKfycbzr-jq2Pu2Rec9Uu4E11D7g7gLH9iX5zBVc4vNLuAlm9F2v6H02UXglaBF4feVCb9ps/exec';
+const $=id=>document.getElementById(id),val=id=>$(id).value.trim(),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const PLAN_IDS=['classroom','groupName','members','topic','why','reader','facts','questions','methods'],DRAFT_IDS=['category','headline','subtitle','story','caption','source'];
+['classroom','filterClass','rClass'].forEach(id=>{for(let i=1;i<=11;i++)$(id).append(new Option(i+'반',i+'반'))});
+const fields=[...document.querySelectorAll('[data-store]')];
+let photo='',team=null,planDone=false,submitted=false,saving=false,pending=false,timer=null;
+function notify(s){const t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2800)}
+function setStatus(s){$('saveStatus').textContent=s}
+function saveNotice(s,good){const n=$('saveNotice');n.textContent=s;n.style.background=good?'#eaf8f0':'#fff4e5';n.style.borderColor=good?'#a6d9bd':'#edc795';n.style.color=good?'#175d3b':'#8a4b0a'}
+function planMessage(msg,id){const e=$('planError');e.style.display='block';e.textContent=msg;if(id){const t=$(id);t.scrollIntoView({behavior:'smooth',block:'center'});t.focus()}else e.scrollIntoView({behavior:'smooth',block:'center'});notify(msg)}
+function clearPlanMessage(){const e=$('planError');e.style.display='none';e.textContent=''}
+/* 직접 쓰기 활동: 붙여넣기·끌어놓기 막기 */
+const GUARD='input[data-store],textarea[data-store]';
+document.addEventListener('paste',e=>{if(e.target.closest(GUARD)){e.preventDefault();notify('직접 작성하는 활동이에요. 붙여넣기는 할 수 없어요.')}},true);
+document.addEventListener('drop',e=>{if(e.target.matches(GUARD))e.preventDefault()},true);
+document.addEventListener('beforeinput',e=>{if(/insertFromPaste|insertFromDrop|insertReplacementText/i.test(e.inputType||'')&&e.target.matches(GUARD))e.preventDefault()},true);
+/* 단계 이동 */
+const LOCKED=new Set(['writeSection','newsSection']);
+function updateLocks(){document.querySelectorAll('.step').forEach(b=>{if(LOCKED.has(b.dataset.target)){b.disabled=!planDone;b.title=planDone?'':'쓰기 계획을 완료하면 열려요'}})}
+function switchTab(id){if(LOCKED.has(id)&&!planDone){notify('먼저 쓰기 계획을 완료해 주세요.');return}document.querySelectorAll('.section').forEach(n=>n.classList.toggle('active',n.id===id));document.querySelectorAll('.step').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.target===id)));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-target],[data-next]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.target||b.dataset.next)));updateLocks();
+/* 미리보기 */
+const paragraphs=raw=>raw.replace(/\r/g,'').split(/\n/).map(s=>s.trim()).filter(Boolean);
+function render(){
+ const title=val('headline'),sub=val('subtitle'),raw=val('story');
+ $('viewCategory').textContent=val('category');
+ $('viewHeadline').textContent=title||'여기에 기사 제목이 나타납니다';
+ $('viewSubtitle').textContent=sub||'제목을 입력하고 기사를 써 보세요.';$('viewSubtitle').hidden=!!title&&!sub;
+ $('viewByline').textContent=(val('groupName')||'학생 기자단')+' · '+(val('members')||'이름 미입력')+' 기자  |  '+new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
+ $('charCount').textContent=raw.length.toLocaleString()+'자';
+ $('viewFigure').hidden=!photo;if(photo){$('viewImage').src=photo;$('viewCaption').textContent=val('caption')||'기사 사진'}
+ const dest=$('viewCopy');dest.replaceChildren();const ps=paragraphs(raw);
+ if(!ps.length)dest.append(elt('div','왼쪽에서 기사 내용을 쓰면 이곳에 인터넷 신문처럼 나타나요.','empty'));else ps.forEach(s=>dest.append(elt('p',s)));
+ const src=val('source');$('viewSource').hidden=!src;$('viewSource').textContent=src?'취재·자료 출처: '+src:'';
+}
+function elt(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+/* 서버 통신 */
+function apiGet(params){return new Promise((resolve,reject)=>{const cb='sjcb'+Date.now()+Math.random().toString(36).slice(2);const s=document.createElement('script');const t=setTimeout(()=>fin(Error('연결 시간이 초과되었어요.')),15000);function fin(err,data){clearTimeout(t);delete window[cb];s.remove();err?reject(err):resolve(data)}window[cb]=d=>fin(null,d);s.onerror=()=>fin(Error('서버에 연결할 수 없어요.'));s.src=API_URL+'?'+new URLSearchParams({...params,callback:cb});document.body.append(s)})}
+const post=p=>fetch(API_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});
+async function confirmWith(params,ok,tries=5){for(let i=0;i<tries;i++){await sleep(1100+i*700);let r=null;try{r=await apiGet(params)}catch(e){}
+ if(r&&r.ok&&ok(r))return r;
+ if(r&&r.ok===false&&/비밀번호|올바르지|초과|너무 많/.test(r.error||''))throw Error(r.error)}
+ return null}
+const rnd=()=>Math.random().toString(36).slice(2).padEnd(6,'a').slice(0,6);
+const uid=()=>'S'+Date.now()+'_'+rnd();
+/* 모둠 비밀번호(4자리): 학생이 정하고, 서버는 반+모둠명+비밀번호로 원고를 구분해요 */
+let pwResolve=null;
+function showPw(pw,must){$('pwBig').textContent=pw;$('pwOk').textContent=must?'적었어요':'닫기';$('pwModal').classList.add('open');return new Promise(r=>{pwResolve=r})}
+$('pwOk').onclick=()=>{$('pwModal').classList.remove('open');if(pwResolve){pwResolve();pwResolve=null}};
+$('pwChip').onclick=()=>team&&showPw(team.password,false);
+function lockIdentity(on){['classroom','groupName','teamPw'].forEach(id=>$(id).disabled=on);$('pwChip').hidden=!on}
+function remember(){try{localStorage.setItem('sj_team_v2',JSON.stringify({c:team.classroom,g:team.group}))}catch(e){}}
+function identity(){
+ const c=val('classroom'),g=val('groupName').replace(/\s+/g,' '),p=$('teamPw').value.trim();
+ if(!c)throw Error('반을 선택해 주세요.');
+ if(g.length<2)throw Error('모둠명은 2글자 이상 써 주세요.');
+ if(!/^\d{4}$/.test(p))throw Error('모둠 비밀번호는 숫자 4자리로 정해 주세요.');
+ return{classroom:c,group:g,password:p};
+}
+const stageNo=()=>submitted?4:(val('headline')||val('story'))?3:planDone?2:1;
+function draftOf(){const f={};[...PLAN_IDS,...DRAFT_IDS].forEach(id=>f[id]=$(id).value);return{fields:f,resources:[],unlocked:stageNo()-1,checks:[...document.querySelectorAll('[data-check]')].map(c=>c.checked),photo,completed:planDone}}
+async function save(manual){
+ if(saving){pending=true;return false}saving=true;
+ try{
+  setStatus('저장 중…');const t=team||identity(),stamp=Date.now()+'-'+rnd();
+  await post({action:'saveTeamDraft',classroom:t.classroom,group:t.group,password:t.password,stamp,draft:draftOf()});
+  const ok=await confirmWith({action:'draftStatus',classroom:t.classroom,group:t.group,password:t.password,stamp},r=>r.saved,manual?3:2);
+  if(!ok)throw Error('서버 저장을 확인하지 못했어요. 잠시 뒤 다시 저장해 주세요.');
+  setStatus('✓ '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+' 저장됨');
+  if(!team){team=t;$('groupName').value=t.group;lockIdentity(true);remember();showPw(t.password,true)}else if(manual)notify('서버에 저장되었습니다!');
+  if(manual){saveNotice('✅ 임시저장 완료! 구글 서버에 저장된 것을 확인했어요. 다른 기기에서 이어 쓸 수 있습니다.',true);notify('✅ 임시저장 완료!')} 
+  return true;
+ }catch(e){setStatus('⚠ 서버 저장 미확인');if(manual)saveNotice('⚠ 서버 저장에 실패했거나 확인되지 않았어요: '+e.message+' (다음 단계 학습은 계속할 수 있지만, 다른 기기에서 불러오기는 보장되지 않습니다.)',false);notify(e.message+(/올바르지/.test(e.message)&&!team?' 이미 만든 모둠이면 위의 「이어 쓰기」로 불러오세요.':''));return false}
+ finally{saving=false;if(pending){pending=false;queue()}}
+}
+function queue(){if(!team)return;clearTimeout(timer);timer=setTimeout(()=>save(false),15000)}
+function schedule(){render();if(team){setStatus('저장 대기 중…');queue()}}
+fields.forEach(f=>f.addEventListener('input',schedule));document.querySelectorAll('[data-check]').forEach(c=>c.addEventListener('change',schedule));
+/* 이어 쓰기 */
+function openResume(){let m={};try{m=JSON.parse(localStorage.getItem('sj_team_v2')||'{}')}catch(e){}$('rClass').value=m.c||'';$('rGroup').value=m.g||'';$('rPw').value='';$('rErr').textContent='';$('resumeModal').classList.add('open');($('rClass').value&&$('rGroup').value?$('rPw'):$('rClass')).focus()}
+const closeResume=()=>$('resumeModal').classList.remove('open');
+$('resumeBtn').onclick=openResume;$('rCancel').onclick=closeResume;
+$('rPw').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)});
+$('rPw').addEventListener('keydown',e=>{if(e.key==='Enter')$('rGo').click()});
+$('teamPw').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)});
+$('rGo').onclick=async()=>{
+ const c=$('rClass').value,g=$('rGroup').value.trim().replace(/\s+/g,' '),p=$('rPw').value,err=$('rErr');err.textContent='';
+ if(!c||g.length<2||!/^\d{4}$/.test(p)){err.textContent='반, 모둠명, 비밀번호 4자리를 모두 입력해 주세요.';return}
+ if((val('headline')||val('story')||val('topic'))&&!team&&!confirm('지금 입력한 내용이 불러온 원고로 바뀌어요. 계속할까요?'))return;
+ const b=$('rGo');b.disabled=true;b.textContent='불러오는 중…';
+ try{
+  const r=await apiGet({action:'loadTeamDraft',classroom:c,group:g,password:p});if(!r.ok)throw Error(r.error||'불러오지 못했어요.');
+  const d=r.draft||{},f=d.fields||{};
+  [...PLAN_IDS,...DRAFT_IDS].forEach(id=>{if(typeof f[id]==='string')$(id).value=f[id]});
+  $('classroom').value=c;$('groupName').value=g;$('teamPw').value=p;
+  document.querySelectorAll('[data-check]').forEach((el,i)=>el.checked=!!(d.checks||[])[i]);
+  photo=typeof d.photo==='string'&&d.photo.startsWith('data:image/')?d.photo:'';
+  planDone=!!d.completed;submitted=Number(d.unlocked||0)>=3;team={classroom:c,group:g,password:p};
+  lockIdentity(true);remember();updateLocks();render();setStatus('✓ 원고를 불러왔어요');closeResume();notify('원고를 불러왔어요.');switchTab(planDone?'writeSection':'planSection');
+ }catch(e){err.textContent=e.message}finally{b.disabled=false;b.textContent='불러오기'}
+};
+$('resumeModal').addEventListener('click',e=>{if(e.target===$('resumeModal'))closeResume()});
+/* 버튼 */
+$('savePlan').onclick=()=>save(true);$('saveDraft').onclick=()=>save(true);
+$('completePlan').onclick=()=>{
+ clearPlanMessage();
+ const required=[['classroom','반'],['groupName','모둠명'],['members','기자 이름'],['topic','기사 주제']];
+ const missing=required.find(([id])=>!val(id));
+ if(missing){planMessage(missing[1]+'을(를) 입력해야 다음 단계로 넘어갈 수 있어요.',missing[0]);return}
+ if(!team){try{identity()}catch(e){const id=/반을/.test(e.message)?'classroom':/모둠명/.test(e.message)?'groupName':'teamPw';planMessage(e.message,id);return}}
+ // 다음 단계 이동은 서버 저장 결과와 별개입니다. 실패해도 수업을 진행할 수 있습니다.
+ planDone=true;updateLocks();switchTab('learnSection');
+ notify('계획 완료! 2단계로 이동했어요.');
+ save(false).then(ok=>{
+   if(!ok){saveNotice('⚠ 2단계로 이동했지만 구글 서버 저장은 확인되지 않았어요. 「임시저장」을 다시 눌러 저장 완료 메시지를 확인하세요.',false)}
+ });
+};
+$('pickImage').onclick=()=>$('fileImage').click();
+function resizeImage(file,max,q){return new Promise((res,rej)=>{if(!file){res('');return}const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+$('fileImage').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type)){notify('JPG, PNG, WEBP, GIF 사진을 골라 주세요.');return}try{photo=await resizeImage(f,1400,.76);schedule();notify('사진을 넣었어요.')}catch(e){notify('사진을 읽을 수 없어요.')}});
+$('removeImage').onclick=()=>{photo='';schedule();notify('사진을 삭제했어요.')};
+$('reset').onclick=()=>{if(!confirm('지금 쓴 기사를 지우고 새로 쓸까요?\n(모둠 정보와 쓰기 계획은 그대로 남아요)'))return;DRAFT_IDS.forEach(id=>{const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=''});document.querySelectorAll('[data-check]').forEach(c=>c.checked=false);photo='';submitted=false;schedule();notify('새 기사를 쓸 준비가 됐어요.')};
+$('copyForNaver').onclick=async()=>{const t=[val('headline'),val('subtitle'),val('story')].filter(Boolean).join('\n\n');if(!t){notify('먼저 기사를 써 주세요.');return}try{await navigator.clipboard.writeText(t);notify('복사했어요. 네이버 검사기에 붙여넣어 확인하세요.')}catch(e){$('story').focus();$('story').select();notify('자동 복사가 안 돼요. 선택된 글을 직접 복사해 주세요.')}};
+$('print').onclick=()=>{switchTab('writeSection');window.print()};
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function saveFile(c,n,t){const u=URL.createObjectURL(new Blob([c],{type:t})),a=document.createElement('a');a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('download').onclick=()=>{render();const cl=$('article').cloneNode(true);cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));cl.querySelectorAll('[hidden]').forEach(e=>e.remove());const css=document.querySelector('style').textContent;const name=(val('headline')||'우리반_기사').replace(/[\\/:*?"<>|]/g,'_').slice(0,55);saveFile('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(val('headline')||'우리 반 뉴스')+'</title><style>'+css+'body{padding:24px}.article{max-width:850px;margin:auto}</style></head><body>'+cl.outerHTML+'</body></html>',name+'.html','text/html;charset=utf-8');notify('기사를 HTML 파일로 저장했어요.')};
+/* 기사 제출 */
+$('publishArticle').onclick=async()=>{
+ if(!val('classroom')||!val('groupName')||!val('members')||!val('headline')||val('story').length<80){notify('반·모둠·기자·제목과 본문(80자 이상)을 입력해 주세요.');return}
+ if(!confirm('원고를 다시 한번 확인했나요?\n제출하면 선생님이 확인한 뒤 신문에 실려요.'))return;
+ const b=$('publishArticle');b.disabled=true;b.textContent='제출 중…';
+ try{
+  if(!team){await save(true);if(!team)throw Error('먼저 임시저장에 성공해야 제출할 수 있어요.')}
+  const id=uid();
+  await post({action:'submitArticle',id,classroom:team.classroom,group:team.group,reporters:val('members'),category:val('category'),headline:val('headline'),subtitle:val('subtitle'),story:val('story'),caption:val('caption'),source:val('source'),image:photo});
+  const ok=await confirmWith({action:'status',id},r=>r.exists,6);if(!ok)throw Error('제출이 확인되지 않았어요. 다시 누르기 전에 선생님께 확인해 주세요.');
+  submitted=true;notify('기사 제출 완료! 선생님의 승인을 기다려요.');save(false);
+ }catch(e){alert('제출 실패: '+e.message)}finally{b.disabled=false;b.textContent='기사 제출'}
+};
+/* 인터넷 신문 */
+function articleNode(a){
+ const c=elt('article',undefined,'article');c.append(elt('div','신정중학교 NEWS','masthead'),elt('div',a.category||'생활·사회','rubric'),elt('h1',a.headline||'제목 없음'));
+ if(a.subtitle)c.append(elt('div',a.subtitle,'deck'));
+ c.append(elt('div',(a.group||'학생 기자단')+' · '+(a.reporters||'')+' 기자 | '+(a.date||''),'byline'));
+ if(/^https:\/\//.test(a.image||'')||/^data:image\//.test(a.image||'')){const f=elt('figure',undefined,'feature-photo'),im=document.createElement('img');im.alt='기사 사진';im.src=a.image;im.onerror=()=>f.remove();f.append(im,elt('figcaption',a.caption||''));c.append(f)}
+ const cp=elt('div',undefined,'copy');paragraphs(a.story||'').forEach(t=>cp.append(elt('p',t)));c.append(cp);
+ if(a.source)c.append(elt('div','취재·자료 출처: '+a.source,'source'));return c;
+}
+const REACTIONS=[['좋아요','👍'],['놀라워요','😮'],['슬퍼요','😢'],['생각해요','🤔'],['응원해요','🙌']];
+function readerId(){let id='';try{id=localStorage.getItem('sj_reader_v1')||''}catch(e){}
+ if(!/^[a-zA-Z0-9-]{20,80}$/.test(id)){id=window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+rnd()+rnd()+rnd();try{localStorage.setItem('sj_reader_v1',id)}catch(e){}}return id}
+async function loadReactions(a,box){
+ const reader=readerId();let mine='',counts={};
+ const draw=()=>{box.replaceChildren();REACTIONS.forEach(([n,em])=>{const b=elt('button',undefined,'rx'+(mine===n?' on':''));b.type='button';b.append(elt('span',em),elt('b',n),elt('i',String(counts[n]||0)));
+  b.onclick=async()=>{if(mine===n)return;if(mine)counts[mine]=Math.max(0,(counts[mine]||0)-1);counts[n]=(counts[n]||0)+1;mine=n;draw();try{await post({action:'reactArticle',id:a.id,reader,emotion:n})}catch(e){}};box.append(b)})};
+ draw();try{const r=await apiGet({action:'reactionSummary',id:a.id,reader});if(r.ok){counts=r.counts||{};mine=r.mine||'';draw()}}catch(e){}
+}
+function openArticle(a){const body=$('readerBody'),box=elt('div',undefined,'react');body.replaceChildren(articleNode(a),elt('p','이 기사를 읽고 어떤 마음이 들었나요?','hint'),box);$('readerOverlay').classList.add('open');loadReactions(a,box)}
+const closeReader=()=>$('readerOverlay').classList.remove('open');
+$('closeReader').onclick=closeReader;$('readerOverlay').addEventListener('click',e=>{if(e.target===$('readerOverlay'))closeReader()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeReader();closeResume()}});
+async function refreshNews(){
+ const dest=$('newsContent');dest.replaceChildren(elt('p','기사를 불러오는 중…','note'));
+ try{
+  const r=await apiGet({action:'list',classroom:$('filterClass').value});if(!r.ok)throw Error(r.error||'목록을 불러오지 못했어요.');
+  dest.replaceChildren();const items=r.articles||[];if(!items.length)dest.append(elt('p','승인된 기사가 아직 없어요.','note'));
+  [...new Set(items.map(x=>x.category||'기타'))].forEach(cat=>{dest.append(elt('h3',cat,'cat'));const g=elt('div',undefined,'cards');
+   items.filter(a=>(a.category||'기타')===cat).forEach(a=>{const c=elt('button',undefined,'card');c.type='button';if(/^https:\/\//.test(a.image||'')){const im=document.createElement('img');im.src=a.image;im.alt='기사 사진';im.onerror=()=>im.remove();c.append(im)}const b=elt('div',undefined,'b');b.append(elt('small',(a.classroom||'')+' · '+(a.date||'')),elt('h3',a.headline||''),elt('p',a.subtitle||a.group||''));c.append(b);c.onclick=()=>openArticle(a);g.append(c)});dest.append(g)});
+ }catch(e){dest.replaceChildren(elt('p','신문 자료를 가져오지 못했어요: '+e.message,'note'))}
+}
+$('refreshNews').onclick=refreshNews;$('filterClass').onchange=refreshNews;document.querySelector('[data-target="newsSection"]').addEventListener('click',refreshNews);
+
+render();
+})();
+</script>
+</body></html>
